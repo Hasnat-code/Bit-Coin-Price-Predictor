@@ -1,0 +1,18 @@
+[
+  "ret_1d",
+  "log_ret_1d",
+  "ret_3d",
+  "ret_7d",
+  "hl_pct",
+  "oc_pct",
+  "vol_chg_1d",
+  "ma_7_ratio",
+  "ma_21_ratio",
+  "vol_7d",
+  "vol_21d",
+  "ret_lag_1",
+  "ret_lag_2",
+  "ret_lag_3",
+  "ret_lag_5",
+  "ret_lag_7"
+]

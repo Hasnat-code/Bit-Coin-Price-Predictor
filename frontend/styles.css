@@ -1,0 +1,19 @@
+* { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+body { margin: 0; background: #0f172a; color: #e2e8f0; }
+header { padding: 20px 28px; background: #111827; border-bottom: 1px solid #1f2937; }
+header h1 { margin: 0 0 4px; font-size: 1.4rem; }
+header p { margin: 0; color: #94a3b8; font-size: 0.9rem; }
+.container { max-width: 1040px; margin: 24px auto; padding: 0 16px; display: grid; gap: 16px; }
+.card { background: #1e293b; border: 1px solid #334155; border-radius: 10px; padding: 16px; }
+.controls { display: flex; flex-wrap: wrap; gap: 16px; align-items: end; }
+.controls label { display: flex; flex-direction: column; gap: 6px; font-size: 0.9rem; min-width: 180px; }
+select, button { padding: 8px 12px; border-radius: 6px; border: 1px solid #475569; background: #0f172a; color: #f8fafc; }
+button { background: #2563eb; border-color: #3b82f6; cursor: pointer; font-weight: 600; }
+button:hover { background: #1d4ed8; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+th, td { padding: 8px 10px; border-bottom: 1px solid #334155; text-align: left; }
+canvas { width: 100%; height: auto; background: #0f172a; border-radius: 6px; }
+.badge-high { color: #4ade80; font-weight: 700; }
+.badge-mod { color: #facc15; font-weight: 700; }
+.badge-low { color: #f87171; font-weight: 700; }
