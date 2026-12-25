@@ -1,0 +1,271 @@
+/* Deep Historical Analysis styles harmonized with the clean fintech UI */
+
+.az-section-head {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin: 8px 0 10px;
+}
+
+.az-header-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.az-header-title {
+  font-size: 19px;
+  font-weight: 800;
+  color: var(--txtw);
+}
+
+.az-header-sym {
+  color: var(--accent);
+  font-family: 'Space Mono', monospace;
+  font-size: 14px;
+}
+
+.az-header-sub {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+.az-card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 18px 20px;
+  box-shadow: var(--shadow-sm);
+}
+
+.az-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--txtw);
+  margin-bottom: 12px;
+}
+
+.az-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+}
+
+.az-row:last-child {
+  border-bottom: none;
+}
+
+.az-key {
+  color: var(--muted);
+}
+
+.az-val {
+  color: var(--txtw);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.sr-sublabel {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--muted);
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.sr-level {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 7px;
+  margin: 3px;
+  font-family: 'Space Mono', monospace;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.sr-res {
+  background: var(--down-soft);
+  color: var(--down);
+  border: 1px solid rgba(239, 68, 68, 0.28);
+}
+
+.sr-sup {
+  background: var(--up-soft);
+  color: var(--up);
+  border: 1px solid rgba(16, 185, 129, 0.28);
+}
+
+.zone-legend {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.zone-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.zone-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  display: inline-block;
+}
+
+.zone-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+}
+
+.zone-row:last-child {
+  border-bottom: none;
+}
+
+.az-table-scroll {
+  overflow-x: auto;
+}
+
+.az-table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 12px;
+}
+
+.az-table th {
+  padding: 8px 10px;
+  color: var(--muted);
+  border-bottom: 1px solid var(--border);
+  font-weight: 600;
+}
+
+.az-table td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--border);
+  font-variant-numeric: tabular-nums;
+}
+
+.heat-cell {
+  display: inline-block;
+  padding: 4px 6px;
+  border-radius: 6px;
+  min-width: 54px;
+  text-align: center;
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.az-stats-4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.az-stats-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.az-stat-box {
+  text-align: center;
+  padding: 14px;
+  background: var(--panel-alt);
+  border-radius: 10px;
+  border: 1px solid var(--border);
+}
+
+.az-stat-lbl {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.az-stat-val {
+  font-size: 21px;
+  font-weight: 800;
+  margin: 6px 0;
+}
+
+.az-stat-sub {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.az-filter-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 12px;
+}
+
+.az-page-bar {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.az-page-input-wrap {
+  flex: 1;
+  min-width: 220px;
+}
+
+.az-hist-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  min-width: 900px;
+}
+
+.az-hist-table thead tr {
+  border-bottom: 2px solid var(--border);
+}
+
+.az-hist-table th {
+  padding: 8px 10px;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.az-hist-table td {
+  padding: 7px 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+.az-hist-table tbody tr:hover {
+  background: var(--accent-soft) !important;
+}
+
+.zone-pill {
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+@media (max-width: 900px) {
+  .az-stats-4,
+  .az-stats-3,
+  .az-filter-grid {
+    grid-template-columns: 1fr;
+  }
+}

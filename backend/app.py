@@ -1,16 +1,32 @@
 import json
+import math
+import sqlite3
+from contextlib import closing
+from datetime import date, datetime, timezone
+from io import BytesIO
 from pathlib import Path
 import joblib
 import numpy as np
 import pandas as pd
-from flask import Flask, jsonify, request, send_from_directory
+from flask import Flask, jsonify, request, send_file, send_from_directory
+from werkzeug.exceptions import RequestEntityTooLarge
+
+if __package__:
+    from .auth import auth_bp, current_account_email
+    from .dataset_analysis import MAX_FILE_BYTES, analyze_dataset
+else:
+    from auth import auth_bp, current_account_email
+    from dataset_analysis import MAX_FILE_BYTES, analyze_dataset
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 ART_DIR = BASE_DIR / "ml_artifacts"
 CSV_PATH = BASE_DIR / "data" / "BTC-USD 5 years Dec 2018-Dec2023.csv"
-FRONTEND_DIR = BASE_DIR / "frontend"
+FRONTEND_DIR = BASE_DIR / "frontend" / "dist"
+USER_HISTORY_DB = BASE_DIR / "data" / "prediction_history.sqlite3"
+RELIABILITY_LABELS = {"High", "Moderate", "Low (High Dispersion / Volatility)"}
 
 app = Flask(__name__, static_folder=str(FRONTEND_DIR), static_url_path="")
+app.register_blueprint(auth_bp)
 
 with open(ART_DIR / "feature_cols.json", encoding="utf-8") as f:
     FEATURE_COLS = json.load(f)
@@ -62,6 +78,8 @@ def load_featured_df() -> pd.DataFrame:
 
 
 @app.get("/")
+@app.get("/login")
+@app.get("/signup")
 def index():
     return send_from_directory(FRONTEND_DIR, "index.html")
 
@@ -80,11 +98,44 @@ def get_metrics():
 def get_history():
     limit = max(30, min(int(request.args.get("limit", 180)), 1800))
     df = load_featured_df().tail(limit)
-    return jsonify({
+    history = {
         "dates": df["Date"].dt.strftime("%Y-%m-%d").tolist(),
         "close": [round(float(v), 2) for v in df["Close"]],
         "vol_21d": [round(float(v), 5) for v in df["vol_21d"]],
-    })
+    }
+    if request.args.get("include_ohlcv") == "1":
+        for column in ("Open", "High", "Low", "Volume"):
+            history[column.lower()] = df[column].tolist()
+        history["close"] = df["Close"].tolist()
+    return jsonify(history)
+
+
+@app.route("/api/dataset/analyze", methods=["GET", "POST"])
+def dataset_analysis():
+    if request.method == "GET":
+        try:
+            return jsonify(analyze_dataset(CSV_PATH.read_bytes(), CSV_PATH.name))
+        except (OSError, ValueError):
+            app.logger.exception("Could not analyze the bundled dataset.")
+            return jsonify({"error": "The bundled dataset could not be analyzed."}), 500
+
+    # Permit multipart headers in addition to the per-file limit.
+    request.max_content_length = MAX_FILE_BYTES + 64 * 1024
+    try:
+        upload = request.files.get("file")
+        if upload is None or not upload.filename:
+            return jsonify({"error": "Select a CSV file to analyze."}), 400
+        filename = Path(upload.filename.replace("\\", "/")).name
+        if Path(filename).suffix.lower() != ".csv":
+            return jsonify({"error": "Only comma-separated CSV files are supported."}), 415
+        content = upload.stream.read(MAX_FILE_BYTES + 1)
+        if len(content) > MAX_FILE_BYTES:
+            raise RequestEntityTooLarge
+        return jsonify(analyze_dataset(content, filename))
+    except RequestEntityTooLarge:
+        return jsonify({"error": "CSV files must be 10 MB or smaller."}), 413
+    except ValueError as exc:
+        return jsonify({"error": str(exc)}), 400
 
 
 @app.post("/api/predict")
@@ -149,6 +200,105 @@ def predict():
         },
         "all_model_returns": {k: round(v, 6) for k, v in preds_ret.items()},
     })
+
+
+def validate_history_record(payload, email):
+    if not isinstance(payload, dict):
+        raise ValueError("Expected a JSON object.")
+    prediction = payload.get("prediction")
+    if not isinstance(prediction, dict):
+        raise ValueError("A prediction snapshot is required.")
+
+    note = payload.get("note", "")
+    if not isinstance(note, str) or len(note) > 500 or any(0xD800 <= ord(char) <= 0xDFFF for char in note):
+        raise ValueError("Note must be valid text up to 500 characters.")
+
+    as_of = prediction.get("as_of_date")
+    try:
+        if not isinstance(as_of, str) or date.fromisoformat(as_of).isoformat() != as_of:
+            raise ValueError
+    except ValueError:
+        raise ValueError("Forecast date must be a valid YYYY-MM-DD date.") from None
+
+    model = prediction.get("selected_model")
+    if not isinstance(model, str) or model not in (*SKLEARN_MODELS, "LSTM", "Ensemble"):
+        raise ValueError("Select a supported model.")
+    reliability = prediction.get("reliability")
+    if not isinstance(reliability, str) or reliability not in RELIABILITY_LABELS:
+        raise ValueError("Select a valid reliability classification.")
+
+    snapshot = {"as_of_date": as_of, "selected_model": model}
+    for key, lower, upper in (
+        ("last_close", 0, None),
+        ("predicted_next_close", 0, None),
+        ("predicted_change_pct", None, None),
+        ("volatility_multiplier", 0.5, 2.5),
+    ):
+        value = prediction.get(key)
+        if type(value) not in (int, float) or abs(value) > 1e308 or not math.isfinite(value):
+            raise ValueError(f"{key} must be a finite number.")
+        if (lower is not None and value < lower) or (upper is not None and value > upper):
+            raise ValueError(f"{key} is outside its allowed range.")
+        snapshot[key] = value
+    snapshot["reliability"] = reliability
+    return {
+        "saved_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "user": {"email": email, "note": note.strip()},
+        "prediction": snapshot,
+    }
+
+
+def history_response(data, status=200):
+    response = jsonify(data)
+    response.headers["Cache-Control"] = "no-store"
+    return response, status
+
+
+@app.route("/api/user-history", methods=["GET", "POST"])
+@app.get("/api/user-history/download", defaults={"download": True})
+def user_history(download=False):
+    email = current_account_email()
+    if email is None:
+        return history_response({"error": "Log in to access your prediction history."}, 401)
+
+    record = None
+    if request.method == "POST":
+        try:
+            record = validate_history_record(request.get_json(silent=True), email)
+        except ValueError as exc:
+            return history_response({"error": str(exc)}, 400)
+
+    try:
+        with closing(sqlite3.connect(USER_HISTORY_DB)) as db, db:
+            db.execute("""
+                CREATE TABLE IF NOT EXISTS predictions (
+                    id INTEGER PRIMARY KEY, owner TEXT NOT NULL, record TEXT NOT NULL
+                )
+            """)
+            db.execute("CREATE INDEX IF NOT EXISTS predictions_owner ON predictions (owner, id)")
+            if record is not None:
+                db.execute(
+                    "INSERT INTO predictions (owner, record) VALUES (?, ?)",
+                    (email, json.dumps(record, ensure_ascii=False)),
+                )
+                return history_response({"record": record}, 201)
+            rows = db.execute(
+                "SELECT record FROM predictions WHERE owner = ? ORDER BY id DESC", (email,),
+            ).fetchall()
+    except sqlite3.Error:
+        app.logger.exception("Could not access account prediction history.")
+        return history_response({"error": "Could not access your prediction history."}, 500)
+
+    if not download:
+        return history_response({"entries": [json.loads(row[0]) for row in rows]})
+
+    log = BytesIO("".join(f"{row[0]}\n" for row in rows).encode("utf-8"))
+    response = send_file(
+        log, mimetype="text/plain", as_attachment=True,
+        download_name="prediction_history.txt", conditional=False, etag=False,
+    )
+    response.headers["Cache-Control"] = "no-store"
+    return response
 
 
 if __name__ == "__main__":

@@ -1,75 +1,19 @@
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AIC354 BTC-USD Forecasting System</title>
-  <link rel="stylesheet" href="styles.css" />
-</head>
-<body>
-  <header>
-    <h1>BTC-USD Next-Day Price Forecasting</h1>
-    <p>AIC354 Lab Final Project — Connected to <code>ml_artifacts/</code></p>
-  </header>
-
-  <main class="container">
-    <section class="controls card">
-      <label>
-        Model
-        <select id="modelSelect">
-          <option value="Ridge">Ridge (Best Test RMSE)</option>
-          <option value="Random Forest">Random Forest</option>
-          <option value="XGBoost">XGBoost</option>
-          <option value="SVR">SVR</option>
-          <option value="LSTM">LSTM</option>
-          <option value="Ensemble">Ensemble (Val-Weighted)</option>
-        </select>
-      </label>
-
-      <label>
-        Volatility Multiplier: <strong id="volLabel">1.00x</strong>
-        <input id="volSlider" type="range" min="0.5" max="2.5" step="0.1" value="1.0" />
-      </label>
-
-      <label>
-        History Window
-        <select id="windowSelect">
-          <option value="90">Last 90 days</option>
-          <option value="180" selected>Last 180 days</option>
-          <option value="365">Last 365 days</option>
-        </select>
-      </label>
-
-      <button id="predictBtn" type="button">Run Prediction</button>
-    </section>
-
-    <section class="grid">
-      <div class="card">
-        <h3>Prediction Summary</h3>
-        <div id="summaryBox">Loading...</div>
-      </div>
-      <div class="card">
-        <h3>Reliability &amp; Gate Guard</h3>
-        <div id="guardBox">Loading...</div>
-      </div>
-    </section>
-
-    <section class="card">
-      <h3>Recent BTC-USD Close &amp; Next-Day Forecast Marker</h3>
-      <canvas id="priceChart" width="960" height="320"></canvas>
-    </section>
-
-    <section class="card">
-      <h3>Held-Out Test Metrics (ml_artifacts/model_metrics.csv)</h3>
-      <table id="metricsTable">
-        <thead>
-          <tr><th>Model</th><th>MAE ($)</th><th>RMSE ($)</th><th>MAPE (%)</th><th>Dir Acc (%)</th></tr>
-        </thead>
-        <tbody></tbody>
-      </table>
-    </section>
-  </main>
-
-  <script src="app.js"></script>
-</body>
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NeuralQuant — BTC-USD Forecasting</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23FF6B35' d='M13 2 3 14h8l-1 8L21 9h-8z'/%3E%3C/svg%3E" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
 </html>

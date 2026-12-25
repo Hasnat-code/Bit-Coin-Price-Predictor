@@ -1,0 +1,46 @@
+/* Clean Fintech Design Tokens matching the target UI (Light default + Dark toggle) */
+
+:root,
+[data-theme="light"] {
+  --bg: #f6f7fb;
+  --bg2: #f0f2f7;
+  --panel: #ffffff;
+  --panel-alt: #f9fafc;
+  --border: #e6e9f0;
+  --border-strong: #d5dae5;
+  --text: #111827;
+  --muted: #6b7280;
+  --txtw: #0f172a;
+  --accent: #4f46e5;
+  --accent2: #4338ca;
+  --accent-soft: rgba(79, 70, 229, 0.09);
+  --up: #10b981;
+  --up-soft: rgba(16, 185, 129, 0.11);
+  --down: #ef4444;
+  --down-soft: rgba(239, 68, 68, 0.11);
+  --warn: #f59e0b;
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-card: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+
+[data-theme="dark"] {
+  --bg: #0b0f1a;
+  --bg2: #111827;
+  --panel: #161d2f;
+  --panel-alt: #1b2438;
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.15);
+  --text: #e5e7eb;
+  --muted: #9ca3af;
+  --txtw: #ffffff;
+  --accent: #6366f1;
+  --accent2: #4f46e5;
+  --accent-soft: rgba(99, 102, 241, 0.15);
+  --up: #10b981;
+  --up-soft: rgba(16, 185, 129, 0.14);
+  --down: #f87171;
+  --down-soft: rgba(248, 113, 113, 0.14);
+  --warn: #fbbf24;
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.28);
+  --shadow-card: 0 4px 14px rgba(0, 0, 0, 0.24);
+}

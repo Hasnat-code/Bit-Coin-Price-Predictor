@@ -1,0 +1,16 @@
+.nq-menu-toggle { position: relative; flex: 0 0 44px; width: 44px; height: 44px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--accent-text); cursor: pointer; box-shadow: 0 4px 16px rgba(0,0,0,.08); }
+.nq-menu-toggle span { width: 20px; height: 2px; border-radius: 2px; background: currentColor; }
+.nq-rail-backdrop { position: fixed; inset: 0; z-index: 100; border: 0; background: rgba(18, 20, 24, .35); cursor: pointer; }
+.nq-rail { position: fixed; inset: 0 auto 0 0; z-index: 101; width: min(280px, 85vw); height: 100dvh; padding: 80px 16px 24px; display: flex; flex-direction: column; align-items: stretch; background: var(--surface); border-right: 1px solid var(--line); transform: translateX(-100%); transition: transform 200ms ease; overflow-y: auto; }
+.nq-rail.is-open { transform: translateX(0); }
+.nq-rail-brand { display: none; }
+.nq-rail-group, .nq-rail-bottom { display: flex; flex-direction: column; gap: 8px; }
+.nq-rail-bottom { margin-top: auto; padding-top: 24px; }
+.nq-rail-btn { width: 100%; min-height: 48px; padding: 0 16px; display: flex; align-items: center; gap: 14px; border: 0; border-radius: 10px; background: transparent; color: var(--ink); font: inherit; font-weight: 600; text-align: left; cursor: pointer; }
+.nq-rail-btn svg { flex: none; color: var(--accent-text); }
+.nq-rail-btn:hover, .nq-rail-btn.active { background: var(--accent-soft); color: var(--accent-text); }
+.nq-menu-toggle:focus-visible, .nq-rail-btn:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 3px; }
+.app-main { min-width: 0; }
+.nq-rail-close { align-self: flex-end; margin: -56px 0 24px; min-height: 40px; padding: 0 12px; border: 0; border-radius: 10px; background: var(--accent-soft); color: var(--accent-text); font: inherit; font-weight: 600; cursor: pointer; }
+@media (prefers-reduced-motion: reduce) { .nq-rail { transition: none; } }
+

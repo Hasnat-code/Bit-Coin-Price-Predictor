@@ -1,0 +1,93 @@
+:root {
+  --page: #F5F6F8;
+  --surface: #FFFFFF;
+  --ink: #111827;
+  --charcoal: #18181B;
+  --primary: #FF6B35;
+  --blue: #3B82F6;
+  --positive: #10B981;
+  --negative: #EF4444;
+  --muted: #6B7280;
+  --axis: #9CA3AF;
+  --line: #E5E7EB;
+  --soft: #F3F4F6;
+  --row-hover: #F9FAFB;
+  --card-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+  --card-radius: 32px;
+  --control-radius: 16px;
+  --tag-radius: 12px;
+  --highlight: linear-gradient(135deg, #F97316 0%, #FB923C 100%);
+  --orange-hero-gradient: var(--highlight);
+  --section-header-gradient: linear-gradient(112deg, #FFB58F 0%, #FFD8C6 60%, var(--surface) 100%);
+  --analysis-header-gradient: linear-gradient(112deg, rgb(255 107 53 / 0.18) 0%, rgb(255 107 53 / 0.18) 50%, var(--surface) 100%);
+  --action: var(--charcoal);
+  --action-hover: #303036;
+  --on-action: #FFFFFF;
+  --blue-text: #1D4ED8;
+  --up: #047857;
+  --down: #B91C1C;
+  --warn: #92400E;
+  --accent-text: #A23B13;
+  --accent-soft: rgb(255 107 53 / 0.12);
+  --blue-soft: rgb(59 130 246 / 0.10);
+  --up-soft: rgb(16 185 129 / 0.11);
+  --down-soft: rgb(239 68 68 / 0.11);
+  --warn-soft: rgb(245 158 11 / 0.12);
+  --forecast-line: var(--charcoal);
+  --border-strong: #D1D5DB;
+  --gutter: 32px;
+  --section-gap: 24px;
+  --card-padding: 32px;
+  --anchor-offset: 122px;
+  --font: "Outfit", system-ui, sans-serif;
+
+  --bg: var(--page);
+  --bg2: var(--soft);
+  --panel: var(--surface);
+  --panel-alt: var(--row-hover);
+  --text: var(--ink);
+  --txtw: var(--ink);
+  --border: var(--line);
+  --accent: var(--accent-text);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #141416;
+  --surface: #212126;
+  --ink: #F3F4F6;
+  --charcoal: #18181B;
+  --muted: #ADB2BC;
+  --axis: #B0B6C1;
+  --line: #37373F;
+  --soft: #2B2B32;
+  --row-hover: #292930;
+  --border-strong: #555560;
+  --action: #E8E8ED;
+  --action-hover: #FFFFFF;
+  --on-action: #18181B;
+  --forecast-line: #E8E8ED;
+  --section-header-gradient: linear-gradient(112deg, #9B4B2D 0%, #493128 60%, var(--surface) 100%);
+  --blue-text: #A6C8FF;
+  --up: #6EE7B7;
+  --down: #FCA5A5;
+  --warn: #FCD38C;
+  --accent-text: #FFAB88;
+  --card-shadow: 0 4px 20px rgb(0 0 0 / 0.22);
+}
+
+@media (max-width: 1143px) {
+  :root {
+    --gutter: 24px;
+    --section-gap: 16px;
+    --card-padding: 24px;
+  }
+}
+
+@media (max-width: 779px) {
+  :root {
+    --gutter: 16px;
+    --card-padding: 20px;
+    --anchor-offset: 152px;
+  }
+}
