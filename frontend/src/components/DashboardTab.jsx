@@ -29,7 +29,7 @@ export default function DashboardTab({ selectedCoin, histData, forecast, onPredi
           <div className="nq-coin-emblem">BTC</div>
           <div>
             <h1 className="nq-asset-name">{selectedCoin.name}</h1>
-            <div className="nq-asset-sub">{selectedCoin.symbol} · Rank #{selectedCoin.rank} · LSTM Neural Intelligence</div>
+            <div className="nq-asset-sub">{selectedCoin.symbol} · Daily close · Through {histData.at(-1).date}</div>
           </div>
         </div>
         <div className="nq-asset-subrow">
@@ -42,7 +42,7 @@ export default function DashboardTab({ selectedCoin, histData, forecast, onPredi
 
         <div className="nq-asset-actions">
           <button type="button" className="nq-btn" onClick={onPredict}>
-            <DashboardIcon name="forecast" /> Predict Tomorrow
+            <DashboardIcon name="forecast" /> Predict Next Close
           </button>
           <button type="button" className="nq-btn-outline" onClick={onMetrics}>
             <DashboardIcon name="metrics" /> Test Metrics

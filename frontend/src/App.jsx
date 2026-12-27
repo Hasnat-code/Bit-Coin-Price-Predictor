@@ -255,9 +255,9 @@ export default function App() {
                 <summary className="az-title">Analysis &amp; Features</summary>
                 <p>The models estimate the next daily log return and convert it to USD using the latest close.</p>
                 <p>The 16 inputs use returns, intraday ranges, volume change, moving-average ratios, rolling volatility and lagged returns.</p>
-                <p>The volatility multiplier scales the standardized 21-day volatility feature for the tabular models. The LSTM uses its original seven-row input.</p>
+                <p>The volatility multiplier scales the standardized 21-day volatility feature for the tabular models. The LSTM uses the seven rows preceding the forecast origin. The displayed scenario volatility multiplies raw volatility.</p>
                 <p>Reliability combines the dispersion of model log returns and effective 21-day volatility. High requires dispersion below 0.004 and volatility below 3.5%. Moderate applies below 0.012 and 6% when High does not apply. All other scenarios are Low.</p>
-                <p>The ensemble combines model log returns with inverse validation RMSE weights. Held-out metrics come from the saved metrics CSV.</p>
+                <p>The ensemble averages predicted prices using inverse validation RMSE weights. The range uses a model-specific validation error quantile scaled by 21-day volatility. Coverage is measured on held-out dates and may vary over time.</p>
               </details>
               {prices && <AnalysisTab selectedCoin={BITCOIN} histData={histData} />}
             </div>

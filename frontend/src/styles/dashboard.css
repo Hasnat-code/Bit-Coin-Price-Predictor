@@ -303,6 +303,9 @@
 .nq-main-col .nq-card { display: flex; flex-direction: column; gap: 16px; }
 .nq-main-col .nq-card-sub { margin-top: -12px; }
 .nq-main-col .nq-gradient-header .nq-card-sub { margin-top: 4px; }
+#section-metrics details .nq-card-sub { margin: 12px 0 4px; font-size: 14px; line-height: 21px; }
+#section-metrics details .az-table-scroll { margin-bottom: 16px; }
+#section-lstm > .nq-card-sub { margin-top: 0; }
 #section-lstm > .nq-gradient-header .nq-card-title,
 #section-lstm .nq-gradient-header .az-title { font-size: 20px; line-height: 28px; }
 #section-lstm .nq-label { font-size: 15px; line-height: 22px; }
